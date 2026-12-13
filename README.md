@@ -1,6 +1,6 @@
 # ExOpenMio
 
-Open-source reconstruction of the Mio Client (Minecraft 1.21.1 Fabric utility mod) from its obfuscated jar — deobfuscated, decompiled, remapped to Yarn, and patched into a buildable Fabric Loom project.
+Enchanted and maintained open-source reconstruction of the Mio Client (Minecraft 1.21.1 Fabric utility mod) from its obfuscated jar — deobfuscated, decompiled, remapped to Yarn, and patched into a buildable Fabric Loom project.
 
 ## Build
 
