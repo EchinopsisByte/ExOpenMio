@@ -1,21 +1,15 @@
 package me.mioclient;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.InputStream;
-import java.net.http.HttpResponse;
 import java.nio.file.Path;
-import java.time.Duration;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipInputStream;
 import net.minecraft.util.InvalidIdentifierException;
 import net.minecraft.util.math.Vec3d;
 import org.apache.logging.log4j.LogManager;
@@ -32,106 +26,35 @@ public final class SearchHelper4_11 implements SearchHelper_4 {
     public ObjectArrayList<SearchHelper4_4> objectArrayList5 = new ObjectArrayList<>();
     public ObjectArrayList<SearchHelper4_4> objectArrayList6 = new ObjectArrayList<>();
     public ObjectArrayList<SearchHelper4_4> objectArrayList7 = new ObjectArrayList<>();
-    public static final String string = "https://mioclient.me/assets/killstreaks.zip";
     public static final Logger logger = LogManager.getLogger("Mio Sound System");
-
-    public SearchHelper4_11() {
-        try {
-            Path resolve = PresetHelper.path8.resolve("killstreaks");
-            File file = resolve.toFile();
-            if (!file.exists() || !file.isDirectory()) {
-                logger.info("Downloading killstreak sounds");
-                if (file.exists() && !file.delete()) {
-                    throw new java.lang.RuntimeException("Failed to delete invalid killstreaks file");
-                }
-                if (!file.mkdirs()) {
-                    throw new java.lang.RuntimeException("Failed to create the killstreaks folder");
-                }
-                HttpResponse httpResponse2960 = DiscordNotifsHelperSearchHelper4.getHttpResponse2960(DiscordNotifsHelperSearchHelper4.getBuilder2963("https://mioclient.me/assets/killstreaks.zip").header("User-Agent", "MioClient/2.0").timeout(Duration.ofSeconds(5L)).build(), HttpResponse.BodyHandlers.ofByteArray());
-                if (httpResponse2960.statusCode() != 200) {
-                    throw new java.lang.RuntimeException("Got invalid response code while downloading killstreak sounds (%d)".formatted(Integer.valueOf(httpResponse2960.statusCode())));
-                }
-                ZipInputStream zipInputStream = new ZipInputStream(new ByteArrayInputStream((byte[]) httpResponse2960.body()));
-                while (true) {
-                    ZipEntry nextEntry = zipInputStream.getNextEntry();
-                    if (nextEntry == null) {
-                        break;
-                    } else if (nextEntry.isDirectory()) {
-                        resolve.resolve(nextEntry.getName()).toFile().mkdirs();
-                    } else {
-                        PresetHelper_4.do1568(resolve.resolve(nextEntry.getName()), zipInputStream.readAllBytes());
-                    }
-                }
-                logger.info("Finished downloading killstreak sounds");
-            }
-        } catch (Exception e) {
-            logger.error("Failed to download killstreak sounds");
-            e.printStackTrace();
-        }
-    }
 
     public ObjectArrayList<SearchHelper4_4> getObjectArrayList2967(String str) {
         ObjectArrayList<SearchHelper4_4> objectArrayList = new ObjectArrayList<>();
         File file = PresetHelper.path8.resolve("killstreaks").resolve(str).toFile();
-        if (!file.exists()) {
-            logger.warn("Folder %s doesn't exist, ignoring".formatted(file.getName()));
+        File[] files = file.listFiles(f -> f.isFile() && f.getName().endsWith(".ogg"));
+        if (files == null) return objectArrayList;
+        for (File sound : files) {
             try {
-                file.mkdir();
+                objectArrayList.add(new SearchHelper4_4(PresetHelper_4.getByteArray1569(sound.toPath())));
             } catch (Exception e) {
+                logger.warn("Skipping unreadable sound {}", sound.getName(), e);
             }
-            return objectArrayList;
-        }
-        if (!file.isDirectory()) {
-            throw new IllegalArgumentException("mio-fabric/killstreaks/%s isn't a folder".formatted(file.getName()));
-        }
-        for (File file2 : (File[]) Objects.requireNonNull(file.listFiles())) {
-            if (!file2.isDirectory()) {
-                if (file2.getName().endsWith(".ogg")) {
-                    objectArrayList.add(new SearchHelper4_4(PresetHelper_4.getByteArray1569(file2.toPath())));
-                } else {
-                    logger.warn("Ignoring mio-fabric/killstreaks/%s/%s. Only .ogg sounds are supported".formatted(str, file2.getName()));
-                }
-            }
-        }
-        if (objectArrayList.isEmpty()) {
-            logger.warn(new ArgumentTypeHelper().getArgumentTypeHelper2919(str).getString2921("No sounds were registered for \u0001"));
         }
         return objectArrayList;
     }
 
     public SearchHelper4_4 getSearchHelper4_42968(int i) {
-        if (i < 2) {
-            return null;
-        }
-        switch (i) {
-            case 2:
-                ObjectArrayList<SearchHelper4_4> objectArrayList = this.objectArrayList;
-                return (SearchHelper4_4) objectArrayList.get(ThreadLocalRandom.current().nextInt(this.objectArrayList.size()));
-            case 3:
-                ObjectArrayList<SearchHelper4_4> objectArrayList2 = this.objectArrayList2;
-                return (SearchHelper4_4) objectArrayList2.get(ThreadLocalRandom.current().nextInt(this.objectArrayList2.size()));
-            case 4:
-                ObjectArrayList<SearchHelper4_4> objectArrayList3 = this.objectArrayList3;
-                return (SearchHelper4_4) objectArrayList3.get(ThreadLocalRandom.current().nextInt(this.objectArrayList3.size()));
-            case 5:
-                ObjectArrayList<SearchHelper4_4> objectArrayList4 = this.objectArrayList4;
-                return (SearchHelper4_4) objectArrayList4.get(ThreadLocalRandom.current().nextInt(this.objectArrayList4.size()));
-            case 6:
-                ObjectArrayList<SearchHelper4_4> objectArrayList5 = this.objectArrayList5;
-                return (SearchHelper4_4) objectArrayList5.get(ThreadLocalRandom.current().nextInt(this.objectArrayList5.size()));
-            case 7:
-                ObjectArrayList<SearchHelper4_4> objectArrayList6 = this.objectArrayList6;
-                return (SearchHelper4_4) objectArrayList6.get(ThreadLocalRandom.current().nextInt(this.objectArrayList6.size()));
-            case 8:
-                ObjectArrayList<SearchHelper4_4> objectArrayList7 = this.objectArrayList7;
-                return (SearchHelper4_4) objectArrayList7.get(ThreadLocalRandom.current().nextInt(this.objectArrayList7.size()));
-            default:
-                if (i % 4 != 0) {
-                    return null;
-                }
-                ObjectArrayList<SearchHelper4_4> objectArrayList8 = this.objectArrayList7;
-                return (SearchHelper4_4) objectArrayList8.get(ThreadLocalRandom.current().nextInt(this.objectArrayList7.size()));
-        }
+        var sounds = switch (i) {
+            case 2 -> objectArrayList;
+            case 3 -> objectArrayList2;
+            case 4 -> objectArrayList3;
+            case 5 -> objectArrayList4;
+            case 6 -> objectArrayList5;
+            case 7 -> objectArrayList6;
+            default -> i >= 8 && i % 4 == 0 ? objectArrayList7 : null;
+        };
+        if (sounds == null || sounds.isEmpty()) return null;
+        return sounds.get(ThreadLocalRandom.current().nextInt(sounds.size()));
     }
 
     public Set<SearchIdentifier> getSet2969() {
@@ -168,7 +91,9 @@ public final class SearchHelper4_11 implements SearchHelper_4 {
             } catch (Exception e) {
             }
         }
-        for (File file : PresetHelper.path8.toFile().listFiles()) {
+        File[] files = PresetHelper.path8.toFile().listFiles();
+        if (files == null) return;
+        for (File file : files) {
             if (file.isDirectory() && !file.getName().equalsIgnoreCase("killstreaks")) {
                 do2974(file.getName());
             }
@@ -176,7 +101,9 @@ public final class SearchHelper4_11 implements SearchHelper_4 {
     }
 
     public void do2974(String str) {
-        for (File file : PresetHelper.path8.resolve(str).toFile().listFiles()) {
+        File[] files = PresetHelper.path8.resolve(str).toFile().listFiles();
+        if (files == null) return;
+        for (File file : files) {
             if (!file.isDirectory() && file.getName().endsWith(".ogg")) {
                 try {
                     this.map.put(new SearchIdentifier(str, file.getName().replace(".ogg", "")), new SearchHelper4_4(PresetHelper_4.getByteArray1569(file.toPath())));

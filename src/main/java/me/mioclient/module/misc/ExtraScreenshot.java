@@ -87,6 +87,7 @@ public class ExtraScreenshot extends Module {
     }
 
     public void do2187(byte[] bArr) {
+        if (is2191()) return;
         if (this.mode.getValue() == ExtraScreenshotMode.IMGUR && !this.stopwatch.is419(1500L)) {
             this.num2++;
             this.num2 %= 3;
@@ -118,7 +119,7 @@ public class ExtraScreenshot extends Module {
                 return;
             }
         }
-        if (this.mode.getValue() == ExtraScreenshotMode.IMGUR) {
+        if (me.mioclient.ExternalServices.IMGUR && this.mode.getValue() == ExtraScreenshotMode.IMGUR) {
             MixinMessageIndicatorHelper.do344(Text.of("Uploading screenshot..."), MixinMessageIndicatorHelper.getMessageSignatureData339(this));
             try {
                 JsonObject jsonObject = (JsonObject) SearchHelper_4.gson.fromJson((String) httpClient.send(HttpRequest.newBuilder().uri(new URI("https://api.imgur.com/3/image")).headers(new String[]{"Content-Type", "application/x-www-form-urlencoded"}).headers(new String[]{"Authorization", "Client-ID e7c0b6a4c926098"}).POST(HttpRequest.BodyPublishers.ofString(new ArgumentTypeHelper().getArgumentTypeHelper2919(URLEncoder.encode(Base64.getEncoder().encodeToString(bArr), StandardCharsets.UTF_8)).getString2921("image=\u0001"))).timeout(Duration.ofSeconds(10L)).build(), HttpResponse.BodyHandlers.ofString()).body(), JsonObject.class);
@@ -183,10 +184,11 @@ public class ExtraScreenshot extends Module {
     }
 
     public boolean is2190() {
-        return this.mode.getValue() != ExtraScreenshotMode.NONE && this.deleteFile.getValue().booleanValue();
+        return !is2191() && this.deleteFile.getValue().booleanValue();
     }
 
     public boolean is2191() {
-        return this.mode.getValue() == ExtraScreenshotMode.NONE;
+        return this.mode.getValue() == ExtraScreenshotMode.NONE
+                || (this.mode.getValue() == ExtraScreenshotMode.IMGUR && !me.mioclient.ExternalServices.IMGUR);
     }
 }

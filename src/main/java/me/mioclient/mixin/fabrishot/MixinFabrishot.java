@@ -19,7 +19,7 @@ public class MixinFabrishot {
 
     @Inject(method = {"printFileLink"}, at = {@At("HEAD")}, cancellable = true, remap = false)
     private static void printFileLinkHook(File file, CallbackInfo callbackInfo) {
-        if (extrascreenshot.isToggled()) {
+        if (extrascreenshot.isToggled() && !extrascreenshot.is2191()) {
             try {
                 FileInputStream fileInputStream = new FileInputStream(file);
                 byte[] readAllBytes = fileInputStream.readAllBytes();

@@ -54,8 +54,8 @@ public class DiscordNotifs extends Module {
     @Override // me.mioclient.module.Module
     public void onEnable() {
         this.stopwatch.reset();
-        if (BaritoneHelper_3.discordNotifsHelper.getString1200() == null || BaritoneHelper_3.discordNotifsHelper.getString1200().isEmpty()) {
-            MixinMessageIndicatorHelper.do345(Text.literal("You don't have a webhook URL set. Set one by typing \"").append(new ArgumentTypeHelper().getArgumentTypeHelper2919(ChatFilterSearchHelper4_2.getString2982()).getString2921("\u0001webhook set <url>")).append("\"."), MixinMessageIndicatorHelper.getMessageSignatureData337(-10395), MixinMessageIndicatorHelper.MixinClientConnectionMode.mixinClientConnectionMode2);
+        if (!BaritoneHelper_3.discordNotifsHelper.configured()) {
+            MixinMessageIndicatorHelper.do345(Text.literal("Webhook disabled. Set EXOPENMIO_DISCORD_WEBHOOK before launch."), MixinMessageIndicatorHelper.getMessageSignatureData337(-10395), MixinMessageIndicatorHelper.MixinClientConnectionMode.mixinClientConnectionMode2);
         }
     }
 
@@ -64,7 +64,7 @@ public class DiscordNotifs extends Module {
         if (minecraftClient.world != null) {
             this.serverInfo = BaritoneHelper_3.holeSnapSearchHelper4_4.getServerInfo2622();
         }
-        if (BaritoneHelper_3.discordNotifsHelper.getString1200() == null || BaritoneHelper_3.discordNotifsHelper.getString1200().isEmpty() || !this.stopwatch.is418(this.timeout.getValue().floatValue(), TimeUnit.SECONDS) || this.list.isEmpty()) {
+        if (!BaritoneHelper_3.discordNotifsHelper.configured() || !this.stopwatch.is418(this.timeout.getValue().floatValue(), TimeUnit.SECONDS) || this.list.isEmpty()) {
             return;
         }
         this.stopwatch.reset();
@@ -94,7 +94,7 @@ public class DiscordNotifs extends Module {
 
     @Listen
     public void onAddMessage(AddMessageEvent addMessageEvent) {
-        if (addMessageEvent.is2403() || BaritoneHelper_3.discordNotifsHelper.getString1200() == null || BaritoneHelper_3.discordNotifsHelper.getString1200().isEmpty() || addMessageEvent.getKeyPearlMode1472() != KeyPearlMode.Pre || addMessageEvent.getString2283() == null) {
+        if (addMessageEvent.is2403() || !BaritoneHelper_3.discordNotifsHelper.configured() || addMessageEvent.getKeyPearlMode1472() != KeyPearlMode.Pre || addMessageEvent.getString2283() == null) {
             return;
         }
         if (this.ignoreMio.getValue().booleanValue() && addMessageEvent.getMessageIndicator2284() == MixinMessageIndicatorHelper.messageIndicator) {

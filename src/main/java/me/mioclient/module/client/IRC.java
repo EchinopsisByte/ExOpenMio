@@ -106,7 +106,7 @@ public class IRC extends Module {
     }
 
     public IRC() {
-        super("IRC", "Client user chat.", Category.CLIENT, new String[0]);
+        super("IRC", "Legacy Mio IRC is disabled.", Category.CLIENT, new String[0]);
         PhaseESPHelper.do1351(this);
         setDrawn(false);
         this.capes.do2339(() -> {
@@ -120,7 +120,8 @@ public class IRC extends Module {
 
     @Override // me.mioclient.module.Module
     public void onEnable() {
-        BaritoneHelper_3.nameTagsSearchHelper4.do2297();
+        disable();
+        BaritoneHelper_3.nameTagsSearchHelper4.do2306();
     }
 
     @Override // me.mioclient.module.Module

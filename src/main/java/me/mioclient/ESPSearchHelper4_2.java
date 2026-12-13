@@ -80,6 +80,7 @@ public class ESPSearchHelper4_2 implements SearchHelper_4 {
     }
 
     public void do1767(UUID uuid) {
+        if (!ExternalServices.PROFILES) return;
         try {
             HttpClient newHttpClient = HttpClient.newHttpClient();
             try {
@@ -122,6 +123,7 @@ public class ESPSearchHelper4_2 implements SearchHelper_4 {
         if (this.hashMap.containsKey(uuid)) {
             return this.hashMap.get(uuid);
         }
+        if (!ExternalServices.PROFILES) return null;
         this.hashMap.put(uuid, null);
         UUID uuid2 = uuid;
         executorService.submit(() -> {

@@ -25,7 +25,7 @@ public class Discord extends Module {
     public final Stopwatch stopwatch;
 
     public Discord() {
-        super("Discord", "Displays mioclient.me as your discord activity.", Category.CLIENT, new String[0]);
+        super("Discord", "Discord presence requires -Dexopenmio.presence=true.", Category.CLIENT, new String[0]);
         PhaseESPHelper.do1351(this);
         this.num = System.currentTimeMillis();
         this.stopwatch = new Stopwatch();
@@ -34,6 +34,10 @@ public class Discord extends Module {
 
     @Override // me.mioclient.module.Module
     public void onEnable() {
+        if (!me.mioclient.ExternalServices.PRESENCE) {
+            disable();
+            return;
+        }
         IPCClient iPCClient = new IPCClient(1162833254580228176L);
         this.completableFuture = CompletableFuture.supplyAsync(() -> {
             try {
@@ -53,7 +57,7 @@ public class Discord extends Module {
 
     @Override // me.mioclient.module.Module
     public void onDisable() {
-        if (!this.completableFuture.isDone() || this.completableFuture.isCancelled()) {
+        if (this.completableFuture == null || !this.completableFuture.isDone() || this.completableFuture.isCancelled()) {
             return;
         }
         try {
@@ -66,14 +70,13 @@ public class Discord extends Module {
     @Listen
     public void onEvent(FontsEvent fontsEvent) {
         try {
-            if (this.completableFuture.isDone() && this.stopwatch.is419(2500L)) {
+            if (this.completableFuture != null && this.completableFuture.isDone() && this.stopwatch.is419(2500L)) {
                 this.stopwatch.reset();
                 IPCClient now = this.completableFuture.getNow(null);
                 if (now == null) {
                     return;
                 }
                 RichPresence.Builder builder = new RichPresence.Builder();
-                builder.setLargeImage("https://mioclient.me/assets/dcrpc3.png", getString2798());
                 builder.setStartTimestamp(this.num);
                 if (this.uid.getValue().booleanValue()) {
                     builder.setDetails(new ArgumentTypeHelper().getArgumentTypeHelper2906(BaritoneHelper_3.welcomerHelper.get2811()).getString2921("uid \u0001"));

@@ -1,6 +1,5 @@
 package me.mioclient;
 
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -8,45 +7,32 @@ import java.net.http.HttpResponse;
 
 /* compiled from: 0.java */
 /* loaded from: mio-yarn.jar:me/mioclient/DiscordNotifsHelper.class */
-public class DiscordNotifsHelper implements SearchHelper_4, PresetHelper_7 {
-    public String string = "";
+public class DiscordNotifsHelper implements SearchHelper_4 {
+    private final String endpoint = ExternalServices.webhook(System.getenv("EXOPENMIO_DISCORD_WEBHOOK"));
 
-    public DiscordNotifsHelper() {
-        baritoneHelper.do1796(this);
-    }
-
-    @Override // me.mioclient.PresetHelper_7
-    public JsonElement toJson() {
-        JsonObject jsonObject = new JsonObject();
-        jsonObject.addProperty("url", this.string);
-        return jsonObject;
-    }
-
-    @Override // me.mioclient.PresetHelper_7
-    public void fromJson(JsonElement jsonElement) {
-        this.string = jsonElement.getAsJsonObject().get("url").getAsString();
-    }
-
-    @Override // me.mioclient.PresetHelper_7
-    public String getConfigName() {
-        return "webhook.json";
-    }
-
-    public void do1199(String str) {
-        this.string = str;
-    }
-
-    public String getString1200() {
-        return this.string;
+    public boolean configured() {
+        return !endpoint.isEmpty();
     }
 
     public void do1201(String str) {
+        if (!configured()) return;
         executorService.submit(() -> {
-            try {
-                JsonElement jsonObject = new JsonObject();
-                ((JsonObject) jsonObject).addProperty("content", str);
-                HttpClient.newHttpClient().send(DiscordNotifsHelperSearchHelper4.getBuilder2964(BaritoneHelper_3.discordNotifsHelper.getString1200(), HttpRequest.BodyPublishers.ofString(SearchHelper_4.gson.toJson(jsonObject))).header("User-Agent", "MioClient/2.0").headers(new String[]{"Content-Type", "application/json"}).build(), HttpResponse.BodyHandlers.ofString());
-            } catch (Exception e) {
+            try (HttpClient client = HttpClient.newHttpClient()) {
+                JsonObject jsonObject = new JsonObject();
+                jsonObject.addProperty("content", str);
+                JsonObject mentions = new JsonObject();
+                mentions.add("parse", new com.google.gson.JsonArray());
+                jsonObject.add("allowed_mentions", mentions);
+                var request = HttpRequest.newBuilder(java.net.URI.create(endpoint))
+                        .timeout(java.time.Duration.ofSeconds(10))
+                        .header("Content-Type", "application/json")
+                        .POST(HttpRequest.BodyPublishers.ofString(SearchHelper_4.gson.toJson(jsonObject)))
+                        .build();
+                client.send(request, HttpResponse.BodyHandlers.discarding());
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } catch (java.io.IOException ignored) {
+                // Network exception messages can contain the webhook URL.
             }
         });
     }

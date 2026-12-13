@@ -106,6 +106,7 @@ public class CompletableFutureFeature extends Feature {
             return 1;
         }));
         literalArgumentBuilder.then(Feature.literal("open").then(Feature.argument("name", new ExamplesArgumentType_3()).executes(commandContext2 -> {
+            if (!ExternalServices.PROFILES) return 0;
             try {
                 Desktop.getDesktop().browse(new URL(new ArgumentTypeHelper().getArgumentTypeHelper2919((String) commandContext2.getArgument("name", String.class)).getString2921("https://namemc.com/profile/\u0001")).toURI());
                 return 1;
@@ -116,6 +117,7 @@ public class CompletableFutureFeature extends Feature {
     }
 
     public CompletableFuture<List<Record>> getCompletableFuture1179(String str) {
+        if (!ExternalServices.PROFILES) return CompletableFuture.failedFuture(new IllegalStateException("Profile lookups disabled"));
         return CompletableFuture.supplyAsync(() -> {
             JsonElement parseString = JsonParser.parseString((String) DiscordNotifsHelperSearchHelper4.getHttpResponse2959(DiscordNotifsHelperSearchHelper4.getBuilder2963(new ArgumentTypeHelper().getArgumentTypeHelper2919(str).getString2921("https://api.mojang.com/users/profiles/minecraft/\u0001")).build()).body());
             if (parseString.isJsonObject() && parseString.getAsJsonObject().has("id")) {

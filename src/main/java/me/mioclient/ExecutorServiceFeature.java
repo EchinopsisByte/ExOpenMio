@@ -30,6 +30,7 @@ public class ExecutorServiceFeature extends Feature {
     }
 
     public CompletableFuture<JsonObject> getCompletableFuture1449(String str, String str2) {
+        if (!ExternalServices.STATS) return CompletableFuture.failedFuture(new IllegalStateException("Stats lookups disabled"));
         CompletableFuture<JsonObject> completableFuture = new CompletableFuture<>();
         this.executorService.submit(() -> {
             int length;

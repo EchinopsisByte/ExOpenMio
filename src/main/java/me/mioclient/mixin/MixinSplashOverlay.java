@@ -1,13 +1,5 @@
 package me.mioclient.mixin;
 
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.time.Duration;
-import java.time.temporal.ChronoUnit;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.function.Consumer;
@@ -44,14 +36,7 @@ public abstract class MixinSplashOverlay extends Overlay {
 
     @Inject(method = {"<init>"}, at = {@At("TAIL")})
     private void initHook(MinecraftClient minecraftClient, ResourceReload resourceReload, Consumer<?> consumer, boolean z, CallbackInfo callbackInfo) {
-        try {
-            JsonObject asJsonObject = JsonParser.parseString((String) HttpClient.newHttpClient().send(HttpRequest.newBuilder().uri(new URI("https://api.country.is/")).timeout(Duration.of(3L, ChronoUnit.SECONDS)).GET().build(), HttpResponse.BodyHandlers.ofString()).body()).getAsJsonObject();
-            if (asJsonObject.has("country")) {
-                this.flag = Flag.getFlag684(asJsonObject.get("country").getAsString());
-            }
-        } catch (Throwable th) {
-            this.flag = Flag.DEFAULT;
-        }
+        this.flag = Flag.DEFAULT;
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(new Date());
         int i = calendar.get(2);

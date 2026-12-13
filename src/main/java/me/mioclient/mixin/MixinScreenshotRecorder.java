@@ -24,7 +24,7 @@ public class MixinScreenshotRecorder {
 
     @Inject(method = {"saveScreenshotInner"}, at = {@At(value = "INVOKE_ASSIGN", target = "Lnet/minecraft/client/util/ScreenshotRecorder;takeScreenshot(Lnet/minecraft/client/gl/Framebuffer;)Lnet/minecraft/client/texture/NativeImage;", shift = At.Shift.AFTER)}, cancellable = true)
     private static void saveScreenshotInner(File file, String str, Framebuffer framebuffer, Consumer<Text> consumer, CallbackInfo callbackInfo, @Local NativeImage nativeImage) {
-        if (screenshot.isToggled()) {
+        if (screenshot.isToggled() && !screenshot.is2191()) {
             Util.getIoWorkerExecutor().execute(() -> {
                 screenshot.do2188(nativeImage);
             });

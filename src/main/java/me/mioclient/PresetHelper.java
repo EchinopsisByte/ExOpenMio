@@ -22,7 +22,7 @@ public final class PresetHelper implements SearchHelper_4 {
     public static final Path path8 = path.resolve("sounds");
     public static final Path path9 = Path.of(System.getProperty("user.home"), "_____a");
     public static final List<Path> list = new ArrayList();
-    public final List<PresetHelper_7> list2 = List.<PresetHelper_7>of(new PresetHelper_7[]{BaritoneHelper_3.discordNotifsHelper, BaritoneHelper_3.keyPearlSearchHelper4, BaritoneHelper_3.searchHelper4_14, BaritoneHelper_3.waypointsSearchHelper4, BaritoneHelper_3.searchHelper4_12, BaritoneHelper_3.searchHelper4_15, BaritoneHelper_3.searchHelper4_20, BaritoneHelper_3.nameTagsSearchHelper4, BaritoneHelper_3.chestStealerSearchHelper4_3, BaritoneHelper_3.notificationsHelper, BaritoneHelper_3.chatFilterSearchHelper4, BaritoneHelper_3.items, BaritoneHelper_3.chatFilterSearchHelper4_2});
+    public final List<PresetHelper_7> list2 = List.<PresetHelper_7>of(new PresetHelper_7[]{BaritoneHelper_3.keyPearlSearchHelper4, BaritoneHelper_3.searchHelper4_14, BaritoneHelper_3.waypointsSearchHelper4, BaritoneHelper_3.searchHelper4_12, BaritoneHelper_3.searchHelper4_15, BaritoneHelper_3.searchHelper4_20, BaritoneHelper_3.nameTagsSearchHelper4, BaritoneHelper_3.chestStealerSearchHelper4_3, BaritoneHelper_3.notificationsHelper, BaritoneHelper_3.chatFilterSearchHelper4, BaritoneHelper_3.items, BaritoneHelper_3.chatFilterSearchHelper4_2});
     public final Map<PresetHelperMode, PresetHelperSearchHelper4_2> map = new HashMap();
     public final PresetHelper_6 presetHelper_6 = new PresetHelper_6();
     public final PresetHelper_3 presetHelper_3 = new PresetHelper_3();

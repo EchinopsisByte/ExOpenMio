@@ -82,13 +82,14 @@ public class Crypto extends me.mioclient.ModuleList {
 
     @Listen
     public void do27(TickEvent tickEvent) {
-        if (this.stopwatch.is418(Double.longBitsToDouble(4617315517961601024L), TimeUnit.SECONDS)) {
+        if (me.mioclient.ExternalServices.PRICES && this.stopwatch.is418(Double.longBitsToDouble(4617315517961601024L), TimeUnit.SECONDS)) {
             executorService.submit(this::do212);
             this.stopwatch.reset();
         }
     }
 
     public void do212() {
+        if (!me.mioclient.ExternalServices.PRICES) return;
         if (!is214()) {
             this.setting.do2333("UNKNOWN");
             this.string2 = "0.00";
@@ -98,7 +99,7 @@ public class Crypto extends me.mioclient.ModuleList {
         String upperCase = this.setting.getValue().toUpperCase(Locale.ROOT);
         String upperCase2 = this.setting2.getValue().getName().toUpperCase(Locale.ROOT);
         try {
-            HttpResponse send = this.httpClient.send(HttpRequest.newBuilder().GET().uri(new URI("https://api.coinconvert.net/convert/%s/%s?amount=1".formatted(upperCase, upperCase2))).header("Accept", "application/json").header("User-Agent", "MioClient/2.0").build(), HttpResponse.BodyHandlers.ofString());
+            HttpResponse send = this.httpClient.send(HttpRequest.newBuilder().GET().uri(new URI("https://api.coinconvert.net/convert/%s/%s?amount=1".formatted(upperCase, upperCase2))).timeout(Duration.ofSeconds(10L)).header("Accept", "application/json").header("User-Agent", "MioClient/2.0").build(), HttpResponse.BodyHandlers.ofString());
             if (send.statusCode() != 200) {
                 this.string2 = "UNKNOWN";
                 this.formatting = Formatting.WHITE;
